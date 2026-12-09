@@ -5,37 +5,42 @@
 /* ---------------------------------------------------------------------------
    Design tokens
 
-   Monochrome, editorial. Warm off-white paper, near-black ink, grayscale
-   everywhere — no accent color. Light-only by design (no dark mode). Values are
-   raw RGB channels so Tailwind's `<alpha-value>` syntax works (see
-   tailwind.config.js).
+   Black and white, after rentreductionplan.com: pure white paper, cool
+   near-black ink, cool grays everywhere, no color at all. Light-only by
+   design (no dark mode). Values are raw RGB channels so Tailwind's
+   `<alpha-value>` syntax works (see tailwind.config.js).
    --------------------------------------------------------------------------- */
 @layer base {
   :root {
-    /* Paper is a faint warm ivory (#faf9f5), matching anthropic.com;
-       surface is one soft step down in the same hue (#f5f4ee). */
-    --paper: 250 249 245;
-    --surface: 245 244 238;
-    --ink: 17 17 17;
-    --muted: 85 85 85;
-    --faint: 153 153 153;
-    --rule: 229 231 235;
-    /* Used only for the blog-post-title hover highlight, to match raila.io. */
-    --accent: 154 79 46;
-    /* Deep blue used only for color accents inside article prose (headings,
-       blockquotes, inline code) — separate from --accent above. */
-    --prose-accent: 29 60 158;
+    --paper: 255 255 255;
+    --surface: 243 244 245; /* #f3f4f5 */
+    --ink: 31 36 40; /* #1f2428 */
+    --muted: 90 99 106; /* #5a636a */
+    --faint: 143 152 158; /* #8f989e */
+    --rule: 221 225 228; /* #dde1e4 */
+    /* Hover highlight. Once orange; now a gray dim so the site stays black
+       and white. Titles go ink -> gray, meta lines faint -> darker gray. */
+    --accent: 90 99 106;
+    /* Accent inside article prose (headings, blockquotes, inline code).
+       Once deep blue; now plain ink. */
+    --prose-accent: 31 36 40;
   }
 
+  /* Garamond has a small x-height, so the root runs at 21px (131.25%), the reference size, and
+     every rem-based size and space scales up with it. */
   html {
     scroll-behavior: smooth;
     -webkit-text-size-adjust: 100%;
+    font-size: 131.25%;
   }
 
   body {
-    @apply bg-paper font-sans text-ink antialiased;
-    font-size: 12.48px;
-    line-height: 1.6;
+    @apply bg-paper font-serif text-ink antialiased;
+    font-size: 0.95rem;
+    line-height: 1.56;
+    font-kerning: normal;
+    font-variant-ligatures: common-ligatures;
+    font-variant-numeric: lining-nums proportional-nums;
   }
 
   /* Anchor targets clear the fixed header. */
@@ -62,7 +67,17 @@
 @layer components {
   /* Small tracked-out label used for section rails and metadata. */
   .eyebrow {
-    @apply text-label uppercase text-faint;
+    @apply text-muted;
+    font-size: 0.8rem;
+    line-height: 1.2;
+    letter-spacing: 0.1em;
+    font-variant-caps: all-small-caps;
+  }
+
+  /* Small-caps display heading, as in the reference's title block. */
+  .smallcaps {
+    font-variant-caps: small-caps;
+    letter-spacing: 0.02em;
   }
 
   /* Inline tag list with middot separators, matching the "·" meta line —

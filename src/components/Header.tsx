@@ -50,21 +50,21 @@ const Header: React.FC<HeaderProps> = ({ activeSection }) => {
       <header
         className={`fixed inset-x-0 top-0 z-50 transition-colors duration-500 ${
           isScrolled || isMenuOpen
-            ? 'border-b border-rule bg-paper/85 backdrop-blur-md'
-            : 'border-b border-transparent'
+            ? 'bg-paper/90 backdrop-blur-md'
+            : ''
         }`}
       >
         <div className="mx-auto flex max-w-page items-center justify-between px-6 py-4 sm:px-10">
           <Link
             to="/"
-            className="text-[0.755349rem] tracking-[0.02em] text-ink transition-colors duration-300 hover:text-muted"
+            className="smallcaps text-[0.95rem] text-ink transition-colors duration-300 hover:text-muted"
           >
             raila
           </Link>
 
           <div className="flex items-center gap-6">
             <nav className="hidden md:block" aria-label="Sections">
-              <ul className="flex items-center gap-7">
+              <ul className="flex items-center gap-5">
                 {NAV_ITEMS.map((item) => {
                   const isActive = activeSection === item.id;
                   return (
@@ -72,9 +72,9 @@ const Header: React.FC<HeaderProps> = ({ activeSection }) => {
                       <SectionLink
                         sectionId={item.id}
                         aria-current={isActive ? 'true' : undefined}
-                        className={`text-[0.710916rem] transition-colors duration-300 hover:text-ink ${
+                        className={`text-[0.85rem] italic transition-colors duration-300 hover:text-ink ${
                           isActive
-                            ? 'text-ink underline decoration-1 underline-offset-[6px]'
+                            ? 'text-ink underline decoration-rule decoration-1 underline-offset-[5px]'
                             : 'text-muted'
                         }`}
                       >
@@ -108,11 +108,11 @@ const Header: React.FC<HeaderProps> = ({ activeSection }) => {
         <nav aria-label="Sections">
           <ul>
             {NAV_ITEMS.map((item) => (
-              <li key={item.id} className="border-b border-rule">
+              <li key={item.id}>
                 <SectionLink
                   sectionId={item.id}
                   onClick={() => setIsMenuOpen(false)}
-                  className="block py-4 text-[0.999726rem] text-ink transition-colors duration-300 hover:text-muted"
+                  className="block py-4 text-[1.1rem] italic text-ink transition-colors duration-300 hover:text-muted"
                 >
                   {item.label}
                 </SectionLink>

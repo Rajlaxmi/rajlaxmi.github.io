@@ -22,6 +22,8 @@ export default {
           'sans-serif',
         ],
         serif: [
+          '"EB Garamond"',
+          'Garamond',
           '"Iowan Old Style"',
           'Palatino',
           '"Palatino Linotype"',
@@ -48,8 +50,10 @@ export default {
         label: ['0.580189rem', { lineHeight: '1', letterSpacing: '0.18em' }],
       },
       maxWidth: {
-        measure: '34rem',
-        page: '72rem',
+        // Sized for the 21px root (index.css): ~540px and ~1150px, the
+        // same pixel widths as before the root size went up.
+        measure: '26rem',
+        page: '55rem',
       },
       transitionTimingFunction: {
         editorial: 'cubic-bezier(0.22, 1, 0.36, 1)',

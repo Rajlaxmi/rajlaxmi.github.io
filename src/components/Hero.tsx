@@ -7,8 +7,8 @@ const Hero: React.FC = () => (
     <div className="flex min-h-[88vh] flex-col justify-center pb-20 pt-32 sm:pt-40">
       <div className="grid gap-14 lg:grid-cols-[minmax(0,1fr)_18rem] lg:gap-20">
         <div>
-          <h1 className="font-serif text-display" data-reveal>
-            raila
+          <h1 className="smallcaps font-serif text-display font-medium" data-reveal>
+            Raila
           </h1>
 
           <p

@@ -43,15 +43,17 @@ const BlogPost: React.FC = () => {
 
       <main>
         <article className="mx-auto max-w-page px-6 pb-24 pt-32 sm:px-10 sm:pt-40">
-          <header className="mx-auto max-w-[48rem]">
+          <header className="mx-auto max-w-[36rem] text-center">
             <p className="eyebrow">
               {post.category} · {formatDate(post.date)} · {post.readTime}
             </p>
 
-            <h1 className="mt-5 font-serif text-title text-ink">{post.title}</h1>
+            <h1 className="smallcaps mt-5 font-serif text-[clamp(1.8rem,5vw,2.6rem)] font-medium leading-[1.08] text-ink">
+              {post.title}
+            </h1>
 
             {post.excerpt && (
-              <p className="mt-6 text-[0.848251rem] italic leading-[1.5] text-muted">{post.excerpt}</p>
+              <p className="mt-6 text-[0.95rem] italic leading-[1.5] text-ink">{post.excerpt}</p>
             )}
 
             {post.tags.length > 0 && (
@@ -64,10 +66,10 @@ const BlogPost: React.FC = () => {
               </ul>
             )}
 
-            <hr className="mt-10 border-rule" />
+            <hr className="mx-auto mt-10 w-16 border-rule" />
           </header>
 
-          <div className="mx-auto mt-12 max-w-[48rem]">
+          <div className="mx-auto mt-12 max-w-[36rem]">
             <Prose>{post.content}</Prose>
           </div>
         </article>
